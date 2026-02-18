@@ -140,6 +140,38 @@ Ganoderma-Setaria/
 3. 所有日志和录制文件默认保存在对应的目录中
 4. 使用前请确保配置文件中的服务器地址正确
 
+## 故障排除 (Troubleshooting)
+
+### 依赖安装问题
+```bash
+# 如果 pip install 失败，尝试使用以下命令
+pip install --upgrade pip
+pip install -r requirements.txt --no-cache-dir
+
+# 对于特定包的问题 (如 PyQt5)
+pip install PyQt5==5.15.0
+```
+
+### GUI 无法显示
+- 确保安装了 X11 或相应的图形环境
+- 在 Linux 上可能需要安装: `sudo apt-get install python3-pyqt5`
+- 在 macOS 上可能需要: `brew install pyqt5`
+
+### 权限问题
+```bash
+# Linux/macOS 赋予脚本执行权限
+chmod +x install.sh
+
+# 屏幕录制可能需要额外权限
+# macOS: 系统偏好设置 > 安全性与隐私 > 屏幕录制
+# Linux: 可能需要 xhost 权限
+```
+
+### 更多帮助
+- 查看 `examples.py` 获取使用示例
+- 查看 `IMPLEMENTATION.md` 获取实现细节
+- 查看 `ARCHITECTURE.md` 了解系统架构
+
 ## 许可证 (License)
 
 MIT License
