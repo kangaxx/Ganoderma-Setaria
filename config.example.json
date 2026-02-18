@@ -22,7 +22,7 @@
         "format": "mp4"
     },
     "encryption": {
-        "algorithm": "AES-256-GCM",
+        "algorithm": "Fernet (AES-128-CBC with HMAC)",
         "key_file": "encryption.key"
     }
 }
