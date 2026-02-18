@@ -208,7 +208,8 @@ class TaskManager:
             if task.status == TaskStatus.CANCELLED:
                 return self.get_next_task()
             return task
-        except:
+        except Exception:
+            # Queue is empty
             return None
     
     def retry_task(self, task: Task) -> bool:

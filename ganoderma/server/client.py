@@ -309,5 +309,6 @@ class ServerClient:
         try:
             response = self._make_request('GET', '/api/health')
             return response.get('status') == 'ok'
-        except:
+        except Exception as e:
+            self.logger.debug(f"Connection check failed: {e}")
             return False

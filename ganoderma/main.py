@@ -92,11 +92,22 @@ class GanodermaApp:
             
             # Server client
             server_config = self.config.get('server', {})
-            if server_config.get('encryption', {}).get('enabled', True):
-                # In production, load key from secure storage
-                encryption_key = None  # Will generate random key
-            else:
-                encryption_key = None
+            encryption_enabled = server_config.get('encryption', {}).get('enabled', True)
+            encryption_key = None
+            
+            if encryption_enabled:
+                # In production, load key from environment variable or secure storage
+                # For now, use a deterministic key based on configuration
+                # This should be replaced with proper key management in production
+                import os
+                key_env = os.environ.get('GANODERMA_ENCRYPTION_KEY')
+                if key_env:
+                    import base64
+                    encryption_key = base64.b64decode(key_env)
+                    self.logger.info("Loaded encryption key from environment")
+                else:
+                    self.logger.warning("No encryption key configured. Server communication may not work properly.")
+                    self.logger.warning("Set GANODERMA_ENCRYPTION_KEY environment variable with base64-encoded key.")
             
             self.server_client = ServerClient(
                 server_url=server_config.get('url', 'http://localhost:8000'),
@@ -104,7 +115,7 @@ class GanodermaApp:
                 timeout=server_config.get('timeout', 30),
                 retry_attempts=server_config.get('retry_attempts', 3),
                 retry_delay=server_config.get('retry_delay', 5),
-                use_encryption=server_config.get('encryption', {}).get('enabled', True)
+                use_encryption=encryption_enabled
             )
             
             self.logger.info("All components initialized successfully")

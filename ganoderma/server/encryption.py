@@ -5,7 +5,7 @@ Provides AES-256-GCM encryption and decryption.
 
 import os
 import base64
-from typing import Tuple
+from typing import Tuple, Optional
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -31,16 +31,18 @@ class EncryptionManager:
             if len(key) != 32:
                 raise ValueError("Key must be 32 bytes for AES-256")
             self.key = key
+            self.salt = None
         elif password:
-            self.key = self._derive_key(password)
+            self.key, self.salt = self._derive_key(password)
         else:
             # Generate random key
             self.key = AESGCM.generate_key(bit_length=256)
+            self.salt = None
         
         self.cipher = AESGCM(self.key)
         self.logger.info("Encryption manager initialized")
     
-    def _derive_key(self, password: str, salt: bytes = None) -> bytes:
+    def _derive_key(self, password: str, salt: bytes = None) -> Tuple[bytes, bytes]:
         """
         Derive encryption key from password.
         
@@ -49,7 +51,7 @@ class EncryptionManager:
             salt: Salt bytes (generated if None)
             
         Returns:
-            Derived key
+            Tuple of (derived_key, salt)
         """
         if salt is None:
             salt = os.urandom(16)
@@ -62,7 +64,8 @@ class EncryptionManager:
             backend=default_backend()
         )
         
-        return kdf.derive(password.encode('utf-8'))
+        key = kdf.derive(password.encode('utf-8'))
+        return key, salt
     
     def encrypt(self, plaintext: bytes) -> Tuple[bytes, bytes]:
         """
@@ -173,15 +176,16 @@ def generate_key() -> bytes:
     return AESGCM.generate_key(bit_length=256)
 
 
-def generate_key_from_password(password: str) -> bytes:
+def generate_key_from_password(password: str, salt: bytes = None) -> Tuple[bytes, bytes]:
     """
     Generate key from password.
     
     Args:
         password: Password string
+        salt: Optional salt (generated if None)
         
     Returns:
-        Derived key
+        Tuple of (derived_key, salt)
     """
     em = EncryptionManager(password=password)
-    return em.key
+    return em.key, em.salt

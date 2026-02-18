@@ -43,7 +43,10 @@ class Logger:
         
         # File handler with rotation
         if log_file:
-            os.makedirs(os.path.dirname(log_file), exist_ok=True)
+            # Create directory with exist_ok to avoid race conditions
+            log_dir = os.path.dirname(log_file)
+            if log_dir:
+                os.makedirs(log_dir, exist_ok=True)
             file_handler = RotatingFileHandler(
                 log_file, 
                 maxBytes=max_bytes, 
