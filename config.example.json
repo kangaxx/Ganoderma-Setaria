@@ -1,0 +1,28 @@
+{
+    "server": {
+        "url": "https://example.com/api",
+        "timeout": 30,
+        "verify_ssl": true
+    },
+    "logging": {
+        "level": "INFO",
+        "log_dir": "logs",
+        "max_size_mb": 10,
+        "backup_count": 5
+    },
+    "browser": {
+        "user_agent": "PrivateBrowser/1.0",
+        "disable_cache": true,
+        "private_mode": true,
+        "start_url": "https://www.example.com"
+    },
+    "recording": {
+        "output_dir": "recordings",
+        "fps": 10,
+        "format": "mp4"
+    },
+    "encryption": {
+        "algorithm": "Fernet (AES-128-CBC with HMAC)",
+        "key_file": "encryption.key"
+    }
+}
