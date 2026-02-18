@@ -1,0 +1,39 @@
+# Ganoderma-Setaria Default Configuration
+
+# Browser settings
+browser:
+  headless: false
+  window_size:
+    width: 1920
+    height: 1080
+  user_agent: null
+  download_dir: ./downloads
+
+# Automation settings
+automation:
+  action_delay: 0.5
+  mouse_speed: 0.3
+  screenshot_on_error: true
+
+# Server communication settings
+server:
+  url: http://localhost:8000
+  timeout: 30
+  retry_attempts: 3
+  retry_delay: 5
+  encryption:
+    enabled: true
+    algorithm: AES-256-GCM
+
+# Task management settings
+tasks:
+  max_concurrent: 1
+  task_timeout: 300
+  auto_retry: true
+
+# Logging settings
+logging:
+  level: INFO
+  file: logs/ganoderma.log
+  max_size: 10485760  # 10MB
+  backup_count: 5
