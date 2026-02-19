@@ -29,7 +29,10 @@ class LoginWindow:
         root.resizable(False, False)
 
         style = ttk.Style()
-        style.theme_use('clam')
+        try:
+            style.theme_use('clam')
+        except Exception:
+            pass
         style.configure('TLabel', font=('Helvetica', 11))
         style.configure('TButton', font=('Helvetica', 11))
         style.configure('Header.TLabel', font=('Helvetica', 14, 'bold'))
@@ -139,43 +142,11 @@ class LoginWindow:
         _open_path(logs_dir)
 
 
-class MainWindow:
-    def __init__(self, parent, url: str):
-        self.win = tk.Toplevel(parent)
-        self.win.title('网页预览')
-        self.win.geometry('900x700')
-        self.url = url
+def run_gui():
+    root = tk.Tk()
+    LoginWindow(root)
+    root.mainloop()
 
-        top_frame = ttk.Frame(self.win)
-        top_frame.pack(fill='x', padx=8, pady=6)
 
-        ttk.Label(top_frame, text='网址:').pack(side='left')
-        ttk.Label(top_frame, text=url, foreground='blue').pack(side='left', padx=(6,12))
-
-        ttk.Button(top_frame, text='刷新', command=self.load_page).pack(side='right')
-        ttk.Button(top_frame, text='在外部打开', command=lambda: webbrowser.open(self.url)).pack(side='right', padx=(6,0))
-
-        body = ttk.Frame(self.win)
-        body.pack(fill='both', expand=True, padx=8, pady=6)
-
-        # HTMLLabel will render basic HTML
-        self.html = HTMLLabel(body, html='<i>正在加载...</i>')
-        self.html.pack(fill='both', expand=True)
-
-        self.load_page()
-
-    def load_page(self):
-        try:
-            r = requests.get(self.url, timeout=10)
-            r.encoding = r.apparent_encoding
-            html_text = r.text
-            # HTMLLabel may not support full complex pages; show raw HTML as fallback
-            try:
-                self.html.set_html(html_text)
-            except Exception:
-                self.html.set_html('<pre>{}</pre>'.format(html_text.replace('<', '&lt;')))
-        except Exception as e:
-            self.html.set_html(f'<p>加载失败: {e}</p>')
-
-    def open_logs(self):
-    
+if __name__ == '__main__':
+    run_gui()
