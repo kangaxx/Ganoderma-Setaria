@@ -1,0 +1,4 @@
+2026-02-19 21:13:20,129 DEBUG type_text called: 'abc'
+2026-02-19 21:13:20,208 DEBUG move_mouse_relative called: dx=0 dy=-200
+2026-02-19 21:13:20,240 DEBUG move_mouse_relative called: dx=400 dy=0
+2026-02-19 21:13:20,261 DEBUG click called: button=right count=1

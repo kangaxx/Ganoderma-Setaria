@@ -1,0 +1,8 @@
+{
+  "actions": [
+    {"type": "text", "value": "abc"},
+    {"type": "mouse_move_rel", "dx": 0, "dy": -200},
+    {"type": "mouse_move_rel", "dx": 400, "dy": 0},
+    {"type": "click", "button": "right", "count": 1}
+  ]
+}

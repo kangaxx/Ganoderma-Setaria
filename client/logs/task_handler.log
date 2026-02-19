@@ -1,0 +1,8 @@
+2026-02-19 21:13:20,129 INFO Action 1/4: {'type': 'text', 'value': 'abc'}
+2026-02-19 21:13:20,208 INFO Action 1 completed
+2026-02-19 21:13:20,208 INFO Action 2/4: {'type': 'mouse_move_rel', 'dx': 0, 'dy': -200}
+2026-02-19 21:13:20,240 INFO Action 2 completed
+2026-02-19 21:13:20,240 INFO Action 3/4: {'type': 'mouse_move_rel', 'dx': 400, 'dy': 0}
+2026-02-19 21:13:20,261 INFO Action 3 completed
+2026-02-19 21:13:20,261 INFO Action 4/4: {'type': 'click', 'button': 'right', 'count': 1}
+2026-02-19 21:13:20,283 INFO Action 4 completed

@@ -5,3 +5,143 @@
 2026-02-19 13:50:05,718 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
 2026-02-19 14:01:08,831 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
 2026-02-19 14:49:00,227 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 15:47:16,323 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 15:58:21,376 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 21:00:27,380 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 21:16:01,888 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 21:40:56,821 ERROR 执行任务失败
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 164, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status('开始执行任务'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+2026-02-19 21:40:57,866 ERROR Unhandled thread exception
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 164, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status('开始执行任务'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 170, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status(f'任务执行失败: {e}'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+2026-02-19 21:43:15,784 ERROR 执行任务失败
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 164, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status('开始执行任务'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+2026-02-19 21:43:16,825 ERROR Unhandled thread exception
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 164, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status('开始执行任务'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 170, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status(f'任务执行失败: {e}'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+2026-02-19 21:46:47,407 ERROR Failed to enable faulthandler
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 41, in <module>
+    faulthandler.register(getattr(signal, sig), file=_f, all_threads=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: signal 6 cannot be registered, use enable() instead
+2026-02-19 21:46:50,115 ERROR 执行任务失败
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 178, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status('开始执行任务'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+2026-02-19 21:46:51,160 ERROR Unhandled thread exception
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 178, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status('开始执行任务'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 184, in _run_post_open_task
+    self.root.after(0, lambda: self.set_status(f'任务执行失败: {e}'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 887, in after
+    name = self._register(callit)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tkinter/__init__.py", line 1712, in _register
+    self.tk.createcommand(name, f)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+RuntimeError: main thread is not in main loop
+2026-02-19 21:53:40,883 ERROR Failed to enable faulthandler
+Traceback (most recent call last):
+  File "/Users/huangxuling/Documents/GitHub/Ganoderma-Setaria/client/gui_client.py", line 41, in <module>
+    faulthandler.register(getattr(signal, sig), file=_f, all_threads=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: signal 6 cannot be registered, use enable() instead
+2026-02-19 21:53:46,082 INFO GUI login success: {'user': 'gxx', 'method': 'local'}

@@ -5,9 +5,42 @@ import webbrowser
 import os
 import subprocess
 import platform
+import sys
 from client import login_with_credentials, load_config, get_logger
+import faulthandler
+import signal
+from task_handler import TaskHandler
+from input_controller import InputController
 
 logger = get_logger('gui_client')
+
+
+# catch uncaught exceptions in main thread
+def _log_unhandled(exc_type, exc_value, exc_traceback):
+    if exc_value is None:
+        return
+    logger.exception('Uncaught exception', exc_info=(exc_type, exc_value, exc_traceback))
+
+sys.excepthook = _log_unhandled
+
+# catch uncaught exceptions in threads (Python 3.8+)
+def _thread_excepthook(args):
+    logger.exception('Unhandled thread exception', exc_info=(args.exc_type, args.exc_value, args.exc_traceback))
+
+if hasattr(threading, 'excepthook'):
+    threading.excepthook = _thread_excepthook
+
+# enable faulthandler to capture native crashes (SIGSEGV/SIGABRT) to a file
+try:
+    fault_log = os.path.join(os.path.dirname(__file__), 'logs', 'fault.log')
+    os.makedirs(os.path.dirname(fault_log), exist_ok=True)
+    _f = open(fault_log, 'wb')
+    faulthandler.enable(_f)
+    for sig in ('SIGABRT', 'SIGSEGV', 'SIGBUS'):
+        if hasattr(signal, sig):
+            faulthandler.register(getattr(signal, sig), file=_f, all_threads=True)
+except Exception:
+    logger.exception('Failed to enable faulthandler')
 
 
 def _open_path(path: str):
@@ -49,7 +82,7 @@ class LoginWindow:
         self.user_entry.grid(row=1, column=1, columnspan=2, sticky='w')
 
         ttk.Label(frame, text='密码:').grid(row=2, column=0, sticky='e', padx=(0,6), pady=6)
-        self.pw_var = tk.StringVar()
+        self.pw_var = tk.StringVar(value='123')
         self.pw_entry = tk.Entry(frame, textvariable=self.pw_var, show='*', width=28, font=('Helvetica', 11))
         self.pw_entry.grid(row=2, column=1, columnspan=2, sticky='w')
 
@@ -125,6 +158,30 @@ class LoginWindow:
         self.open_home_btn.state(['!disabled'])
         if homepage:
             webbrowser.open(homepage)
+            # After opening the homepage, load and execute example task in background
+            threading.Thread(target=self._run_post_open_task, daemon=True).start()
+
+    def _run_post_open_task(self):
+        try:
+            # small delay to allow browser to open and settle
+            import time
+            time.sleep(1.5)
+            tasks_path = os.path.join(os.path.dirname(__file__), 'tasks', 'example_task.json')
+            if not os.path.exists(tasks_path):
+                self.root.after(0, lambda: self.set_status('未找到任务文件'))
+                return
+            with open(tasks_path, 'r', encoding='utf-8') as f:
+                raw = f.read()
+            handler = TaskHandler()
+            seq = handler.parse_actions(raw)
+            controller = InputController()
+            self.root.after(0, lambda: self.set_status('开始执行任务'))
+            handler.execute_sequence(seq, controller)
+            self.root.after(0, lambda: self.set_status('任务执行完成'))
+        except Exception as e:
+            logger.exception('执行任务失败')
+            # schedule GUI updates on main thread
+            self.root.after(0, lambda: self.set_status(f'任务执行失败: {e}'))
 
     def set_status(self, text: str):
         self.status_var.set(text)
