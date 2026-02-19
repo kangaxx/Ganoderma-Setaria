@@ -1,0 +1,6 @@
+2026-02-19 00:00:00,766 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 13:27:53,202 WARNING GUI login failed for gxx
+2026-02-19 13:27:59,587 WARNING GUI login failed for gxx
+2026-02-19 13:46:28,039 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 13:50:05,718 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
+2026-02-19 14:01:08,831 INFO GUI login success: {'user': 'gxx', 'method': 'local'}
