@@ -1,0 +1,23 @@
+# Web browser and automation
+selenium>=4.15.0
+webdriver-manager>=4.0.1
+
+# GUI framework
+PyQt5>=5.15.10
+PyQtWebEngine>=5.15.6
+
+# HTTP and networking
+requests>=2.31.0
+urllib3>=2.1.0
+
+# Encryption
+cryptography>=41.0.7
+pycryptodome>=3.19.0
+
+# Input control
+pyautogui>=0.9.54
+pynput>=1.7.6
+
+# Utilities
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
